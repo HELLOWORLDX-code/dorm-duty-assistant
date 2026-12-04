@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DormDuty.App/DormDuty.App.csproj" />
+    <Project Path="src/DormDuty.Core/DormDuty.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DormDuty.Core.Tests/DormDuty.Core.Tests.csproj" />
+  </Folder>
+</Solution>

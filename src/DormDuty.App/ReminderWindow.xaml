@@ -1,0 +1,29 @@
+<Window x:Class="DormDuty.App.ReminderWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:local="clr-namespace:DormDuty.App"
+ Title="宿舍卫生提醒" Width="860" SizeToContent="Height" MinWidth="700"
+ WindowStartupLocation="CenterScreen" Topmost="True" ShowInTaskbar="True"
+ Closing="Window_Closing" Background="#F4F7FC" Foreground="#172B4D"
+ FontFamily="Microsoft YaHei UI" FontSize="14" UseLayoutRounding="True">
+ <Grid>
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <Border Background="#2457C5" Padding="20,12">
+   <StackPanel><TextBlock Text="宿舍卫生提醒" Foreground="White" FontSize="23" FontWeight="SemiBold"/>
+    <TextBlock Text="今天做什么，明天谁来做 · 点击岗位查看详细要求" Foreground="#DDE8FF" Margin="0,5,0,0"/>
+   </StackPanel>
+  </Border>
+  <ScrollViewer x:Name="BodyScroll" Grid.Row="1" Margin="14" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+   <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+    <local:ScheduleDayView x:Name="TodayView" VerticalAlignment="Top"/>
+    <local:ScheduleDayView x:Name="TomorrowView" Grid.Column="2" VerticalAlignment="Top"/>
+   </Grid>
+  </ScrollViewer>
+  <Border Grid.Row="2" Background="White" BorderBrush="#DDE5F1" BorderThickness="0,1,0,0" Padding="16,10">
+   <StackPanel>
+    <Button x:Name="AcknowledgeButton" Content="我知道了，今天不再提醒" FontSize="17" Padding="18,9" HorizontalAlignment="Stretch" Click="Acknowledge_Click"/>
+    <TextBlock Text="未确认不会自动消失；确认仅表示看到了安排。" HorizontalAlignment="Center" Margin="0,5,0,0" Foreground="#526176"/>
+   </StackPanel>
+  </Border>
+ </Grid>
+</Window>
